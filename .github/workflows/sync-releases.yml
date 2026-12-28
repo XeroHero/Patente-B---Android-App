@@ -1,0 +1,38 @@
+name: Sync releases.txt
+
+on:
+  release:
+    types: [published, edited]
+  # Releases on tags older than this file do not trigger the event above, so also check hourly.
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/sync-releases.yml, .github/scripts/sync_releases.py]
+
+permissions:
+  contents: write
+
+concurrency: sync-releases
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update releases.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" | python3 .github/scripts/sync_releases.py
+      - name: Commit if changed
+        run: |
+          git diff --quiet releases.txt && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update releases.txt from GitHub releases" releases.txt
+          git push

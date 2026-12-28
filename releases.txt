@@ -67,5 +67,3 @@ Focus on what you still need to practise.
 - "Domande mai fatte" and "Ripassa errori" can be filtered by topic
 
 Note: correct answers given before this version were not saved, so those questions still count as not answered.
-
-
