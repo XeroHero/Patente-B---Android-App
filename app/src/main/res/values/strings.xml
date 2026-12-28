@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Patente 2026</string>
+    <string name="loading">Caricamento…</string>
+    <string name="mode_exam">Simulazione esame (30 domande, max 3 errori)</string>
+    <string name="mode_topic">Per argomento</string>
+    <string name="mode_all">Allenamento (tutte le domande)</string>
+    <string name="mode_wrong">Ripassa errori (%1$d)</string>
+    <string name="reset">Azzera progressi</string>
+    <string name="reset_confirm">Azzerare statistiche ed errori salvati?</string>
+    <string name="stats">%1$d domande · %2$d risposte · %3$d%% corrette</string>
+    <string name="quiz_header">Domanda %1$d%2$s · Errori: %3$d</string>
+    <string name="quit">Esci</string>
+    <string name="vero">VERO</string>
+    <string name="falso">FALSO</string>
+    <string name="next">Avanti</string>
+    <string name="finish">Termina</string>
+    <string name="correct">Corretto!</string>
+    <string name="wrong">Sbagliato</string>
+    <string name="result">Risultato</string>
+    <string name="result_plain">Risposte corrette: %1$d su %2$d.</string>
+    <string name="exam_passed">Esame superato! Errori: %1$d (massimo %2$d).</string>
+    <string name="exam_failed">Esame non superato. Errori: %1$d (massimo %2$d).</string>
+</resources>
