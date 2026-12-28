@@ -5,6 +5,7 @@
     <string name="mode_exam">Simulazione esame (30 domande, max 3 errori)</string>
     <string name="mode_topic">Per argomento</string>
     <string name="mode_all">Allenamento (tutte le domande)</string>
+    <string name="mode_unseen">Domande mai fatte (%1$d)</string>
     <string name="mode_wrong">Ripassa errori (%1$d)</string>
     <string name="notes">Appunti</string>
     <string name="settings">Impostazioni</string>
@@ -25,7 +26,12 @@
     <string name="result_plain">Risposte corrette: %1$d su %2$d.</string>
     <string name="exam_passed">Esame superato! Errori: %1$d (massimo %2$d).</string>
     <string name="exam_failed">Esame non superato. Errori: %1$d (massimo %2$d).</string>
-    <string name="question_count">%1$d domande</string>
+    <plurals name="question_count">
+        <item quantity="one">%1$d domanda</item>
+        <item quantity="other">%1$d domande</item>
+    </plurals>
+    <string name="all_topics">Tutti gli argomenti</string>
+    <string name="review_title">Ripassa errori</string>
     <string name="cancel">Annulla</string>
     <string name="exam_interrupted">Esame interrotto. Domande risposte: %1$d su %2$d, errori: %3$d.</string>
     <string name="sign_in">Accedi con Google</string>

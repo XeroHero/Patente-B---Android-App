@@ -8,10 +8,12 @@ fun buildDeck(
     topic: String? = null,
     wrongIds: Set<Int> = emptySet(),
     random: Random = Random.Default,
+    attemptedIds: Set<Int> = emptySet(),
 ): List<Question> = when (mode) {
     QuizActivity.MODE_EXAM -> all.shuffled(random).take(QuizActivity.EXAM_SIZE)
     QuizActivity.MODE_TOPIC -> all.filter { it.topic == topic }.shuffled(random)
-    QuizActivity.MODE_WRONG -> all.filter { it.id in wrongIds }.shuffled(random)
+    QuizActivity.MODE_WRONG -> all.filter { it.id in wrongIds && (topic == null || it.topic == topic) }.shuffled(random)
+    QuizActivity.MODE_UNSEEN -> all.filter { it.id !in attemptedIds }.shuffled(random)
     else -> all.shuffled(random)
 }
 

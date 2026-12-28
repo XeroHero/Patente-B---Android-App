@@ -55,8 +55,10 @@ object FileBackup {
         val wrongIds = (0 until wrong.length()).map { wrong.getInt(it) }.toSet()
         val answered = json.getInt("answered")
         val correct = json.getInt("correct")
+        // Older backups have no list of attempted questions.
+        val attempted = json.optJSONArray("attempted")?.let { a -> (0 until a.length()).map { a.getInt(it) }.toSet() }
         keepAccess(source)
-        Progress(app).replace(answered, correct, wrongIds)
+        Progress(app).replace(answered, correct, wrongIds, attempted)
     }.onFailure { Log.w("FileBackup", "Restore failed", it) }.isSuccess
 
     private fun keepAccess(target: Uri) {
@@ -76,6 +78,7 @@ object FileBackup {
             .put("answered", progress.answered)
             .put("correct", progress.correct)
             .put("wrong", JSONArray(progress.wrongIds.sorted()))
+            .put("attempted", JSONArray(progress.attemptedIds.sorted()))
             .toString()
         writer.execute {
             val ok = runCatching {

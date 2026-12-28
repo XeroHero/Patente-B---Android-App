@@ -9,37 +9,58 @@ import android.widget.ListView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
-/** Topic list shared by "Per argomento" (starts a quiz) and "Appunti" (opens the notes). */
+/** Topic list shared by "Per argomento" and "Ripassa errori" (start a quiz) and "Appunti" (opens the notes). */
 class TopicsActivity : AppCompatActivity() {
+    private val forNotes by lazy { intent.getBooleanExtra(EXTRA_NOTES, false) }
+    private val forWrong by lazy { intent.getBooleanExtra(EXTRA_WRONG, false) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_topics)
         padForSystemBars()
+        findViewById<TextView>(R.id.title).text = when {
+            forWrong -> getString(R.string.review_title)
+            forNotes -> getString(R.string.notes)
+            else -> getString(R.string.mode_topic)
+        }
+    }
 
-        val topics = QuestionBank.load(this).groupingBy { it.topic }.eachCount().toSortedMap().toList()
-        val forNotes = intent.getBooleanExtra(EXTRA_NOTES, false)
-        findViewById<TextView>(R.id.title).setText(if (forNotes) R.string.notes else R.string.mode_topic)
+    // Filled here, not in onCreate, so the mistake counts are current after returning from a quiz.
+    override fun onResume() {
+        super.onResume()
+        var questions = QuestionBank.load(this)
+        if (forWrong) {
+            val wrong = Progress(this).wrongIds
+            questions = questions.filter { it.id in wrong }
+        }
+        // A null topic is the "all topics" row, offered only when reviewing mistakes.
+        val topics: List<Pair<String?, Int>> =
+            (if (forWrong) listOf(null to questions.size) else emptyList()) +
+                questions.groupingBy { it.topic }.eachCount().toSortedMap().toList()
 
         val list = findViewById<ListView>(R.id.topic_list)
-        list.adapter = object : ArrayAdapter<Pair<String, Int>>(
+        val position = list.onSaveInstanceState()
+        list.adapter = object : ArrayAdapter<Pair<String?, Int>>(
             this, android.R.layout.simple_list_item_2, android.R.id.text1, topics
         ) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val row = super.getView(position, convertView, parent)
                 val (topic, count) = topics[position]
-                row.findViewById<TextView>(android.R.id.text1).text = topic
-                row.findViewById<TextView>(android.R.id.text2).text = getString(R.string.question_count, count)
+                row.findViewById<TextView>(android.R.id.text1).text = topic ?: getString(R.string.all_topics)
+                row.findViewById<TextView>(android.R.id.text2).text =
+                    resources.getQuantityString(R.plurals.question_count, count, count)
                 return row
             }
         }
-        list.setOnItemClickListener { _, _, position, _ ->
-            val topic = topics[position].first
+        position?.let(list::onRestoreInstanceState)
+        list.setOnItemClickListener { _, _, index, _ ->
+            val topic = topics[index].first
             startActivity(
                 if (forNotes) {
                     Intent(this, NotesActivity::class.java).putExtra(NotesActivity.EXTRA_TOPIC, topic)
                 } else {
                     Intent(this, QuizActivity::class.java)
-                        .putExtra(QuizActivity.EXTRA_MODE, QuizActivity.MODE_TOPIC)
+                        .putExtra(QuizActivity.EXTRA_MODE, if (forWrong) QuizActivity.MODE_WRONG else QuizActivity.MODE_TOPIC)
                         .putExtra(QuizActivity.EXTRA_TOPIC, topic)
                 }
             )
@@ -48,5 +69,6 @@ class TopicsActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_NOTES = "notes"
+        const val EXTRA_WRONG = "wrong"
     }
 }

@@ -31,7 +31,8 @@ class QuizActivity : AppCompatActivity() {
         mode = intent.getStringExtra(EXTRA_MODE) ?: MODE_ALL
         val topic = intent.getStringExtra(EXTRA_TOPIC)
 
-        val deck = buildDeck(QuestionBank.load(this), mode, topic, progress.wrongIds)
+        val deck = buildDeck(QuestionBank.load(this), mode, topic, progress.wrongIds,
+            attemptedIds = progress.attemptedIds)
         session = QuizSession(deck, mode)
 
         header = findViewById(R.id.header)
@@ -135,6 +136,7 @@ class QuizActivity : AppCompatActivity() {
         const val MODE_ALL = "all"
         const val MODE_TOPIC = "topic"
         const val MODE_WRONG = "wrong"
+        const val MODE_UNSEEN = "unseen"
         const val EXAM_SIZE = 30
         const val MAX_ERRORS = 3
     }

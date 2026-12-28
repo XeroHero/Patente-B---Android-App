@@ -43,6 +43,8 @@ object CloudSync {
             )
             val wrong = progress.wrongIds
             if (wrong.isNotEmpty()) local["wrong"] = FieldValue.arrayUnion(*wrong.toTypedArray())
+            val attempted = progress.attemptedIds
+            if (attempted.isNotEmpty()) local["attempted"] = FieldValue.arrayUnion(*attempted.toTypedArray())
             doc.set(local, SetOptions.merge())
             prefs.edit().putString("merged", uid).apply()
         }
@@ -56,6 +58,8 @@ object CloudSync {
                 answered = snapshot.getLong("answered")?.toInt() ?: 0,
                 correct = snapshot.getLong("correct")?.toInt() ?: 0,
                 wrongIds = wrong.mapNotNull { (it as? Number)?.toInt() }.toSet(),
+                attempted = (snapshot.get("attempted") as? List<*>)
+                    ?.mapNotNull { (it as? Number)?.toInt() }?.toSet(),
             )
         }
     }
@@ -65,6 +69,7 @@ object CloudSync {
         val change = mutableMapOf<String, Any>(
             "answered" to FieldValue.increment(1),
             "correct" to FieldValue.increment(if (isCorrect) 1 else 0),
+            "attempted" to FieldValue.arrayUnion(id),
         )
         if (!isCorrect) change["wrong"] = FieldValue.arrayUnion(id)
         document(uid).set(change, SetOptions.merge())
@@ -72,7 +77,7 @@ object CloudSync {
 
     fun reset() {
         val uid = uid() ?: return
-        document(uid).set(mapOf("answered" to 0, "correct" to 0, "wrong" to emptyList<Int>()))
+        document(uid).set(mapOf("answered" to 0, "correct" to 0, "wrong" to emptyList<Int>(), "attempted" to emptyList<Int>()))
     }
 
     private fun uid(): String? =

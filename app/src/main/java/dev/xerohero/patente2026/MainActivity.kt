@@ -11,6 +11,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var progress: Progress
     private lateinit var stats: TextView
     private lateinit var wrongButton: Button
+    private lateinit var unseenButton: Button
     private var questions: List<Question> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,13 +21,19 @@ class MainActivity : AppCompatActivity() {
         progress = Progress(this)
         stats = findViewById(R.id.stats)
         wrongButton = findViewById(R.id.btn_wrong)
+        unseenButton = findViewById(R.id.btn_unseen)
 
-        val buttons = listOf(R.id.btn_exam, R.id.btn_topic, R.id.btn_all, R.id.btn_wrong)
+        val buttons = listOf(R.id.btn_exam, R.id.btn_topic, R.id.btn_all, R.id.btn_wrong, R.id.btn_unseen)
         buttons.forEach { findViewById<Button>(it).isEnabled = false }
 
         findViewById<Button>(R.id.btn_exam).setOnClickListener { start(QuizActivity.MODE_EXAM) }
         findViewById<Button>(R.id.btn_all).setOnClickListener { start(QuizActivity.MODE_ALL) }
-        wrongButton.setOnClickListener { start(QuizActivity.MODE_WRONG) }
+        wrongButton.setOnClickListener {
+            startActivity(
+                Intent(this, TopicsActivity::class.java).putExtra(TopicsActivity.EXTRA_WRONG, true)
+            )
+        }
+        unseenButton.setOnClickListener { start(QuizActivity.MODE_UNSEEN) }
         findViewById<Button>(R.id.btn_topic).setOnClickListener {
             startActivity(Intent(this, TopicsActivity::class.java))
         }
@@ -66,6 +73,10 @@ class MainActivity : AppCompatActivity() {
         val wrong = progress.wrongIds.size
         wrongButton.text = getString(R.string.mode_wrong, wrong)
         wrongButton.isEnabled = wrong > 0
+        val attempted = progress.attemptedIds
+        val unseen = questions.count { it.id !in attempted }
+        unseenButton.text = getString(R.string.mode_unseen, unseen)
+        unseenButton.isEnabled = unseen > 0
     }
 
     private fun start(mode: String) {
