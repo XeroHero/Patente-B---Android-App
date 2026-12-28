@@ -1,0 +1,71 @@
+v1.0
+----
+The first version: the original, plain layout.
+
+- 7,020 true/false questions for the Italian category B theory test, many with pictures
+- Exam simulation: 30 questions, at most 3 mistakes
+- Practice by topic, all questions, or review your mistakes
+- Basic progress stats
+- Works offline
+
+
+v1.1
+----
+A content update. The screens are unchanged.
+
+- 618 questions moved to a better topic
+- First 111 explanations added to the app's data (they appear on screen from v1.2)
+
+
+v1.2
+----
+A new look and new screens.
+
+- New colour theme
+- Topic list screen
+- Study notes (Appunti): each topic's questions with answers and explanations
+- Explanations shown after answering, where available
+- Settings screen, with an option to hide explanations
+- Full-screen results and reset confirmation
+- Content no longer sits under the system bars
+- An exam left early is now reported as interrupted
+- A question you miss now stays in the review list until you reset your progress
+
+
+v1.3
+----
+Keep your progress safe.
+
+- Back up progress to a file, kept up to date automatically, and restore from it
+- Optional Google sign-in to sync progress
+
+Note: the attached APK is built without a Firebase configuration, so Google sync is not available in it.
+
+
+v1.4
+----
+Explanations for every question.
+
+- Added the remaining 6,909 explanations, so all 7,020 questions now have one
+
+The explanations are largely AI-written and may contain mistakes. Check anything doubtful against the current Codice della Strada.
+
+
+v1.5
+----
+A new app icon.
+
+- Steering wheel and check badge replace the default Android robot
+- Supports themed icons on Android 13 and later
+
+
+v1.6
+----
+Focus on what you still need to practise.
+
+- New "Domande mai fatte" mode: only the questions you have not answered
+- "Domande mai fatte" and "Ripassa errori" can be filtered by topic
+
+Note: correct answers given before this version were not saved, so those questions still count as not answered.
+
+
