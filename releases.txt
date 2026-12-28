@@ -67,3 +67,14 @@ Focus on what you still need to practise.
 - "Domande mai fatte" and "Ripassa errori" can be filtered by topic
 
 Note: correct answers given before this version were not saved, so those questions still count as not answered.
+
+
+v1.7
+----
+Smaller and signed: the first release build.
+
+- App shrunk from about 17.8 MB to 6.3 MB
+- Signed with a release key, and no longer a debug build
+- Same features as v1.6
+
+Note: this cannot be installed over an earlier debug build. Save your progress to a file, uninstall, install this version, then restore.

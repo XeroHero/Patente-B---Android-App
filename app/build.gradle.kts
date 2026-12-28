@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
 }
@@ -5,6 +7,12 @@ plugins {
 // Applied only once the Firebase config is in place, so the app still builds without it.
 if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
+}
+
+// Release signing details, kept out of Git. Without them the release APK is left unsigned.
+val keystore = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
 }
 
 android {
@@ -15,8 +23,28 @@ android {
         applicationId = "dev.xerohero.patente2026"
         minSdk = 24
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.6"
+        versionCode = 8
+        versionName = "1.7"
+    }
+
+    signingConfigs {
+        if (!keystore.getProperty("password").isNullOrEmpty()) {
+            create("release") {
+                storeFile = file(keystore.getProperty("file"))
+                storePassword = keystore.getProperty("password")
+                keyAlias = keystore.getProperty("alias")
+                keyPassword = keystore.getProperty("password")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            signingConfig = signingConfigs.findByName("release")
+        }
     }
 
     compileOptions {
