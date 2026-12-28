@@ -33,7 +33,11 @@ class MainActivity : AppCompatActivity() {
                 Intent(this, TopicsActivity::class.java).putExtra(TopicsActivity.EXTRA_WRONG, true)
             )
         }
-        unseenButton.setOnClickListener { start(QuizActivity.MODE_UNSEEN) }
+        unseenButton.setOnClickListener {
+            startActivity(
+                Intent(this, TopicsActivity::class.java).putExtra(TopicsActivity.EXTRA_UNSEEN, true)
+            )
+        }
         findViewById<Button>(R.id.btn_topic).setOnClickListener {
             startActivity(Intent(this, TopicsActivity::class.java))
         }
