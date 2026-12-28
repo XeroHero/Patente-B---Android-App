@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import kotlin.concurrent.thread
 
@@ -17,6 +16,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        padForSystemBars()
         progress = Progress(this)
         stats = findViewById(R.id.stats)
         wrongButton = findViewById(R.id.btn_wrong)
@@ -27,13 +27,22 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btn_exam).setOnClickListener { start(QuizActivity.MODE_EXAM) }
         findViewById<Button>(R.id.btn_all).setOnClickListener { start(QuizActivity.MODE_ALL) }
         wrongButton.setOnClickListener { start(QuizActivity.MODE_WRONG) }
-        findViewById<Button>(R.id.btn_topic).setOnClickListener { pickTopic() }
+        findViewById<Button>(R.id.btn_topic).setOnClickListener {
+            startActivity(Intent(this, TopicsActivity::class.java))
+        }
+
+        findViewById<Button>(R.id.btn_notes).setOnClickListener {
+            startActivity(
+                Intent(this, TopicsActivity::class.java).putExtra(TopicsActivity.EXTRA_NOTES, true)
+            )
+        }
+
+        findViewById<Button>(R.id.btn_settings).setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
+
         findViewById<Button>(R.id.btn_reset).setOnClickListener {
-            AlertDialog.Builder(this)
-                .setMessage(R.string.reset_confirm)
-                .setPositiveButton(android.R.string.ok) { _, _ -> progress.reset(); refresh() }
-                .setNegativeButton(android.R.string.cancel, null)
-                .show()
+            startActivity(MessageActivity.confirmReset(this))
         }
 
         thread {
@@ -59,20 +68,10 @@ class MainActivity : AppCompatActivity() {
         wrongButton.isEnabled = wrong > 0
     }
 
-    private fun start(mode: String, topic: String? = null) {
+    private fun start(mode: String) {
         startActivity(
             Intent(this, QuizActivity::class.java)
                 .putExtra(QuizActivity.EXTRA_MODE, mode)
-                .putExtra(QuizActivity.EXTRA_TOPIC, topic)
         )
-    }
-
-    private fun pickTopic() {
-        val topics = questions.groupingBy { it.topic }.eachCount().entries.sortedBy { it.key }
-        val labels = topics.map { "${it.key} (${it.value})" }.toTypedArray()
-        AlertDialog.Builder(this)
-            .setTitle(R.string.mode_topic)
-            .setItems(labels) { _, i -> start(QuizActivity.MODE_TOPIC, topics[i].key) }
-            .show()
     }
 }

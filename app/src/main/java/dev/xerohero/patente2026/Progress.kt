@@ -13,7 +13,8 @@ class Progress(private val prefs: SharedPreferences) {
 
     fun record(id: Int, isCorrect: Boolean) {
         val wrong = prefs.getStringSet("wrong", emptySet())!!.toMutableSet()
-        if (isCorrect) wrong.remove(id.toString()) else wrong.add(id.toString())
+        // A question missed once stays in the review list, even after later correct answers.
+        if (!isCorrect) wrong.add(id.toString())
         prefs.edit()
             .putInt("answered", answered + 1)
             .putInt("correct", correct + if (isCorrect) 1 else 0)
@@ -21,5 +22,7 @@ class Progress(private val prefs: SharedPreferences) {
             .apply()
     }
 
-    fun reset() = prefs.edit().clear().apply()
+    fun reset() {
+        prefs.edit().remove("answered").remove("correct").remove("wrong").apply()
+    }
 }

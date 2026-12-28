@@ -2,6 +2,7 @@ package dev.xerohero.patente2026
 
 import android.content.Context
 import org.json.JSONArray
+import org.json.JSONObject
 
 data class Question(
     val id: Int,
@@ -10,6 +11,21 @@ data class Question(
     val topic: String,
     val image: String?,
 )
+
+/** Explanations from assets/notes.json, keyed by question id. A question may have none. */
+object NoteBank {
+    private var cache: Map<Int, String>? = null
+
+    @Synchronized
+    fun load(context: Context): Map<Int, String> =
+        cache ?: parse(context.assets.open("notes.json").bufferedReader().use { it.readText() })
+            .also { cache = it }
+
+    fun parse(json: String): Map<Int, String> {
+        val o = JSONObject(json)
+        return o.keys().asSequence().associate { it.toInt() to o.getString(it) }
+    }
+}
 
 object QuestionBank {
     private var cache: List<Question>? = null

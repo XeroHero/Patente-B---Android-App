@@ -10,6 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/app_name"
+        android:textColor="?attr/colorPrimary"
         android:textSize="32sp"
         android:textStyle="bold" />
 
@@ -29,21 +30,38 @@
 
     <Button
         android:id="@+id/btn_topic"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/mode_topic" />
 
     <Button
         android:id="@+id/btn_all"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/mode_all" />
 
     <Button
         android:id="@+id/btn_wrong"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/mode_wrong" />
+
+    <Button
+        android:id="@+id/btn_notes"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/notes" />
+
+    <Button
+        android:id="@+id/btn_settings"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings" />
 
     <Button
         android:id="@+id/btn_reset"
@@ -51,5 +69,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="@string/reset" />
+        android:text="@string/reset"
+        android:textColor="@color/wrong" />
 </LinearLayout>

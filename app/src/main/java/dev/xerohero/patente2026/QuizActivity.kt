@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 
@@ -27,6 +26,7 @@ class QuizActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_quiz)
+        padForSystemBars()
         progress = Progress(this)
         mode = intent.getStringExtra(EXTRA_MODE) ?: MODE_ALL
         val topic = intent.getStringExtra(EXTRA_TOPIC)
@@ -58,6 +58,7 @@ class QuizActivity : AppCompatActivity() {
         topicView.text = q.topic
         text.text = q.text
         feedback.visibility = View.GONE
+        findViewById<TextView>(R.id.explanation).visibility = View.GONE
         nextBtn.visibility = View.GONE
         trueBtn.isEnabled = true
         falseBtn.isEnabled = true
@@ -88,6 +89,11 @@ class QuizActivity : AppCompatActivity() {
         feedback.setText(if (ok) R.string.correct else R.string.wrong)
         feedback.setTextColor(ContextCompat.getColor(this, if (ok) R.color.correct else R.color.wrong))
         feedback.visibility = View.VISIBLE
+        val note = if (Settings(this).showExplanations) NoteBank.load(this)[q.id] else null
+        findViewById<TextView>(R.id.explanation).apply {
+            text = note
+            visibility = if (note == null) View.GONE else View.VISIBLE
+        }
         updateHeader()
         nextBtn.visibility = View.VISIBLE
         nextBtn.setText(if (session.isLast) R.string.finish else R.string.next)
@@ -100,15 +106,17 @@ class QuizActivity : AppCompatActivity() {
 
     private fun resetColors() {
         for (b in listOf(trueBtn, falseBtn)) {
-            b.backgroundTintList = null
-            b.setTextColor(ContextCompat.getColor(this, android.R.color.white))
+            b.backgroundTintList = ContextCompat.getColorStateList(this, R.color.primary)
+            b.setTextColor(ContextCompat.getColor(this, R.color.on_primary))
         }
     }
 
     private fun finishQuiz() {
         val done = session.doneCount
         if (done == 0) return finish()
-        val msg = if (session.isExam) {
+        val msg = if (session.isExam && done < EXAM_SIZE) {
+            getString(R.string.exam_interrupted, done, EXAM_SIZE, session.errors)
+        } else if (session.isExam) {
             getString(
                 if (session.passed) R.string.exam_passed else R.string.exam_failed,
                 session.errors, MAX_ERRORS
@@ -116,12 +124,8 @@ class QuizActivity : AppCompatActivity() {
         } else {
             getString(R.string.result_plain, session.correctCount, done)
         }
-        AlertDialog.Builder(this)
-            .setTitle(R.string.result)
-            .setMessage(msg)
-            .setCancelable(false)
-            .setPositiveButton(android.R.string.ok) { _, _ -> finish() }
-            .show()
+        startActivity(MessageActivity.result(this, msg))
+        finish()
     }
 
     companion object {

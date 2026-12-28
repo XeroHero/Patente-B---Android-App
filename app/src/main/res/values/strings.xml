@@ -6,6 +6,10 @@
     <string name="mode_topic">Per argomento</string>
     <string name="mode_all">Allenamento (tutte le domande)</string>
     <string name="mode_wrong">Ripassa errori (%1$d)</string>
+    <string name="notes">Appunti</string>
+    <string name="settings">Impostazioni</string>
+    <string name="show_explanations">Mostra spiegazioni</string>
+    <string name="no_note">Spiegazione non ancora disponibile.</string>
     <string name="reset">Azzera progressi</string>
     <string name="reset_confirm">Azzerare statistiche ed errori salvati?</string>
     <string name="stats">%1$d domande · %2$d risposte · %3$d%% corrette</string>
@@ -21,4 +25,19 @@
     <string name="result_plain">Risposte corrette: %1$d su %2$d.</string>
     <string name="exam_passed">Esame superato! Errori: %1$d (massimo %2$d).</string>
     <string name="exam_failed">Esame non superato. Errori: %1$d (massimo %2$d).</string>
+    <string name="question_count">%1$d domande</string>
+    <string name="cancel">Annulla</string>
+    <string name="exam_interrupted">Esame interrotto. Domande risposte: %1$d su %2$d, errori: %3$d.</string>
+    <string name="sign_in">Accedi con Google</string>
+    <string name="signed_out">Accedi per salvare i progressi nel tuo account.</string>
+    <string name="signed_in">Accesso eseguito: %1$s\nI progressi si sincronizzano automaticamente.</string>
+    <string name="sync_not_configured">Sincronizzazione non ancora configurata.</string>
+    <string name="sign_in_failed">Accesso non riuscito. %1$s</string>
+    <string name="backup_to_file">Salva progressi su file</string>
+    <string name="restore_from_file">Ripristina da file</string>
+    <string name="backup_off">Scegli un file per conservare i progressi anche se disinstalli l\'app.</string>
+    <string name="backup_on">Copia automatica: %1$s</string>
+    <string name="backup_failed">Salvataggio non riuscito. Scegli di nuovo il file.</string>
+    <string name="restore_done">Progressi ripristinati.</string>
+    <string name="restore_failed">File non valido: nessuna modifica.</string>
 </resources>
