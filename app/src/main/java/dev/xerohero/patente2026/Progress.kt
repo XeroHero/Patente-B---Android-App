@@ -20,9 +20,19 @@ class Progress(private val prefs: SharedPreferences) {
             .putInt("correct", correct + if (isCorrect) 1 else 0)
             .putStringSet("wrong", wrong)
             .apply()
+        CloudSync.record(id, isCorrect)
     }
 
     fun reset() {
         prefs.edit().remove("answered").remove("correct").remove("wrong").apply()
+        CloudSync.reset()
     }
+
+    /** Overwrites the local copy with the cloud one. */
+    fun replace(answered: Int, correct: Int, wrongIds: Set<Int>) =
+        prefs.edit()
+            .putInt("answered", answered)
+            .putInt("correct", correct)
+            .putStringSet("wrong", wrongIds.map { it.toString() }.toSet())
+            .apply()
 }
