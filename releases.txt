@@ -86,3 +86,4 @@ Go back over what you have already answered.
 
 - New section for already-answered questions, all together or by topic, which can be practised as a quiz
 - Google sign-in and cloud sync are switched off; saving progress to a file still works
+- Android automatic backup is turned off, so save to a file before uninstalling
