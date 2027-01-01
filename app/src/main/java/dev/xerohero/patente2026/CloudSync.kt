@@ -15,11 +15,14 @@ import com.google.firebase.firestore.SetOptions
  * Does nothing until Firebase is configured and the user has signed in.
  */
 object CloudSync {
+    /** Set to true to bring back Google sign-in and sync. */
+    const val ENABLED = false
+
     private lateinit var app: Context
     private var listener: ListenerRegistration? = null
 
-    /** False when the app was built without google-services.json. */
-    val isConfigured: Boolean get() = FirebaseApp.getApps(app).isNotEmpty()
+    /** False while sync is switched off, or when the app was built without google-services.json. */
+    val isConfigured: Boolean get() = ENABLED && FirebaseApp.getApps(app).isNotEmpty()
 
     val email: String? get() = if (isConfigured) FirebaseAuth.getInstance().currentUser?.email else null
 

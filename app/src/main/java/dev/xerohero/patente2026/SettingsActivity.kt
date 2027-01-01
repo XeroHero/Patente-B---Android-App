@@ -3,6 +3,7 @@ package dev.xerohero.patente2026
 import android.os.Bundle
 import android.os.CancellationSignal
 import android.util.Log
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
@@ -66,6 +67,10 @@ class SettingsActivity : AppCompatActivity() {
         showBackup()
         signInButton.setOnClickListener { signIn() }
         showState()
+        if (!CloudSync.ENABLED) {
+            signInButton.visibility = View.GONE
+            status.visibility = View.GONE
+        }
     }
 
     private fun showState() {

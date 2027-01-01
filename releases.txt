@@ -78,3 +78,11 @@ Smaller and signed: the first release build.
 - Same features as v1.6
 
 Note: this cannot be installed over an earlier debug build. Save your progress to a file, uninstall, install this version, then restore.
+
+
+v1.8
+----
+Go back over what you have already answered.
+
+- New section for already-answered questions, all together or by topic, which can be practised as a quiz
+- Google sign-in and cloud sync are switched off; saving progress to a file still works
