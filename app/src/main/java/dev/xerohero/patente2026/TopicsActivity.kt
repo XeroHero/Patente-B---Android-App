@@ -9,10 +9,11 @@ import android.widget.ListView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
-/** Topic list shared by "Per argomento", "Domande mai fatte" and "Ripassa errori" (start a quiz) and "Appunti" (opens the notes). */
+/** Topic list shared by "Per argomento", "Domande mai fatte", "Domande già fatte" and "Ripassa errori" (start a quiz) and "Appunti" (opens the notes). */
 class TopicsActivity : AppCompatActivity() {
     private val forNotes by lazy { intent.getBooleanExtra(EXTRA_NOTES, false) }
     private val forUnseen by lazy { intent.getBooleanExtra(EXTRA_UNSEEN, false) }
+    private val forSeen by lazy { intent.getBooleanExtra(EXTRA_SEEN, false) }
     private val forWrong by lazy { intent.getBooleanExtra(EXTRA_WRONG, false) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -22,6 +23,7 @@ class TopicsActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.title).text = when {
             forWrong -> getString(R.string.review_title)
             forUnseen -> getString(R.string.unseen_title)
+            forSeen -> getString(R.string.seen_title)
             forNotes -> getString(R.string.notes)
             else -> getString(R.string.mode_topic)
         }
@@ -37,10 +39,13 @@ class TopicsActivity : AppCompatActivity() {
         } else if (forUnseen) {
             val attempted = Progress(this).attemptedIds
             questions = questions.filter { it.id !in attempted }
+        } else if (forSeen) {
+            val attempted = Progress(this).attemptedIds
+            questions = questions.filter { it.id in attempted }
         }
-        // A null topic is the "all topics" row, offered for mistakes and unanswered questions.
+        // A null topic is the "all topics" row, offered for mistakes, unanswered and answered questions.
         val topics: List<Pair<String?, Int>> =
-            (if (forWrong || forUnseen) listOf(null to questions.size) else emptyList()) +
+            (if (forWrong || forUnseen || forSeen) listOf(null to questions.size) else emptyList()) +
                 questions.groupingBy { it.topic }.eachCount().toSortedMap().toList()
 
         val list = findViewById<ListView>(R.id.topic_list)
@@ -70,6 +75,7 @@ class TopicsActivity : AppCompatActivity() {
                             when {
                                 forWrong -> QuizActivity.MODE_WRONG
                                 forUnseen -> QuizActivity.MODE_UNSEEN
+                                forSeen -> QuizActivity.MODE_SEEN
                                 else -> QuizActivity.MODE_TOPIC
                             }
                         )
@@ -83,5 +89,6 @@ class TopicsActivity : AppCompatActivity() {
         const val EXTRA_NOTES = "notes"
         const val EXTRA_WRONG = "wrong"
         const val EXTRA_UNSEEN = "unseen"
+        const val EXTRA_SEEN = "seen"
     }
 }

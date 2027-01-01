@@ -137,6 +137,7 @@ class QuizActivity : AppCompatActivity() {
         const val MODE_TOPIC = "topic"
         const val MODE_WRONG = "wrong"
         const val MODE_UNSEEN = "unseen"
+        const val MODE_SEEN = "seen"
         const val EXAM_SIZE = 30
         const val MAX_ERRORS = 3
     }

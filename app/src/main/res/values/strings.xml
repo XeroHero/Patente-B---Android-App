@@ -6,6 +6,7 @@
     <string name="mode_topic">Per argomento</string>
     <string name="mode_all">Allenamento (tutte le domande)</string>
     <string name="mode_unseen">Domande mai fatte (%1$d)</string>
+    <string name="mode_seen">Domande già fatte (%1$d)</string>
     <string name="mode_wrong">Ripassa errori (%1$d)</string>
     <string name="notes">Appunti</string>
     <string name="settings">Impostazioni</string>
@@ -32,6 +33,7 @@
     </plurals>
     <string name="all_topics">Tutti gli argomenti</string>
     <string name="unseen_title">Domande mai fatte</string>
+    <string name="seen_title">Domande già fatte</string>
     <string name="review_title">Ripassa errori</string>
     <string name="cancel">Annulla</string>
     <string name="exam_interrupted">Esame interrotto. Domande risposte: %1$d su %2$d, errori: %3$d.</string>

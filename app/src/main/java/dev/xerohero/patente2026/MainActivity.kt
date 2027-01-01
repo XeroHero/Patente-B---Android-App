@@ -12,6 +12,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var stats: TextView
     private lateinit var wrongButton: Button
     private lateinit var unseenButton: Button
+    private lateinit var seenButton: Button
     private var questions: List<Question> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -22,8 +23,9 @@ class MainActivity : AppCompatActivity() {
         stats = findViewById(R.id.stats)
         wrongButton = findViewById(R.id.btn_wrong)
         unseenButton = findViewById(R.id.btn_unseen)
+        seenButton = findViewById(R.id.btn_seen)
 
-        val buttons = listOf(R.id.btn_exam, R.id.btn_topic, R.id.btn_all, R.id.btn_wrong, R.id.btn_unseen)
+        val buttons = listOf(R.id.btn_exam, R.id.btn_topic, R.id.btn_all, R.id.btn_wrong, R.id.btn_unseen, R.id.btn_seen)
         buttons.forEach { findViewById<Button>(it).isEnabled = false }
 
         findViewById<Button>(R.id.btn_exam).setOnClickListener { start(QuizActivity.MODE_EXAM) }
@@ -36,6 +38,11 @@ class MainActivity : AppCompatActivity() {
         unseenButton.setOnClickListener {
             startActivity(
                 Intent(this, TopicsActivity::class.java).putExtra(TopicsActivity.EXTRA_UNSEEN, true)
+            )
+        }
+        seenButton.setOnClickListener {
+            startActivity(
+                Intent(this, TopicsActivity::class.java).putExtra(TopicsActivity.EXTRA_SEEN, true)
             )
         }
         findViewById<Button>(R.id.btn_topic).setOnClickListener {
@@ -81,6 +88,9 @@ class MainActivity : AppCompatActivity() {
         val unseen = questions.count { it.id !in attempted }
         unseenButton.text = getString(R.string.mode_unseen, unseen)
         unseenButton.isEnabled = unseen > 0
+        val seen = questions.size - unseen
+        seenButton.text = getString(R.string.mode_seen, seen)
+        seenButton.isEnabled = seen > 0
     }
 
     private fun start(mode: String) {

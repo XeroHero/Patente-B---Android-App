@@ -7,7 +7,7 @@ It has 7,020 true/false questions across 25 topics, many with pictures, and work
 ## Features
 
 - **Exam simulation:** 30 questions, passed with 3 mistakes or fewer
-- **Practice:** by topic, all questions, the ones you haven't answered yet, or the ones you have got wrong (the last two either all or by topic)
+- **Practice:** by topic, all questions, the ones you haven't answered yet, the ones you have already answered, or the ones you have got wrong (the last three either all or by topic)
 - **Study notes:** each topic's questions with their answers and explanations
 - **Explanations** after answering, which you can turn off
 - **Progress:** stats on the home screen, backup to a file, and optional sync with a Google account

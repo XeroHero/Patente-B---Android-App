@@ -55,6 +55,13 @@
         android:text="@string/mode_unseen" />
 
     <Button
+        android:id="@+id/btn_seen"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/mode_seen" />
+
+    <Button
         android:id="@+id/btn_wrong"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="match_parent"

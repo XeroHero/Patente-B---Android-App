@@ -14,6 +14,7 @@ fun buildDeck(
     QuizActivity.MODE_TOPIC -> all.filter { it.topic == topic }.shuffled(random)
     QuizActivity.MODE_WRONG -> all.filter { it.id in wrongIds && (topic == null || it.topic == topic) }.shuffled(random)
     QuizActivity.MODE_UNSEEN -> all.filter { it.id !in attemptedIds && (topic == null || it.topic == topic) }.shuffled(random)
+    QuizActivity.MODE_SEEN -> all.filter { it.id in attemptedIds && (topic == null || it.topic == topic) }.shuffled(random)
     else -> all.shuffled(random)
 }
 
